@@ -5,8 +5,8 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'git@github.com:ТВІЙ_ЮЗЕРНЕЙМ/jenkins-lab.git',
-                    credentialsId: 'github-deploy'
+                    url: 'https://github.com/MaksTsymbal/jenkins-lab.gitt',
+                    credentialsId: 'git'
             }
         }
  
