@@ -1,22 +1,14 @@
 pipeline {
     agent any
- 
+
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/MaksTsymbal/jenkins-lab.gitt',
-                    credentialsId: 'git'
-            }
-        }
- 
         stage('Build') {
             steps {
                 echo 'Building project...'
                 sh 'ls -la'
             }
         }
- 
+
         stage('Deploy') {
             steps {
                 sshPublisher(
@@ -35,7 +27,7 @@ pipeline {
             }
         }
     }
- 
+
     post {
         success {
             echo 'Pipeline completed successfully!'
